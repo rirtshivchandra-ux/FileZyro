@@ -20,7 +20,7 @@ import {
   LucideTrash2,
   LucideUpload,
   LucideX,
-} from '@lucide/angular';
+} from '../icons/lucide-icons';
 import { FsTooltipDirective } from '../ui/tooltip.directive';
 import { ComparisonSliderComponent } from './comparison-slider.component';
 import { ProcessingIndicatorComponent } from './processing-indicator.component';

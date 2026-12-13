@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TOOL_CATALOG } from '@filesetu/processing-core';
 import type { ToolCategory, ToolDefinition } from '@filesetu/shared-types';
-import { LucideArrowRight, LucideSearch } from '@lucide/angular';
+import { LucideArrowRight, LucideSearch } from '../../shared/icons/lucide-icons';
 import { SeoService } from '../../core/services/seo.service';
 
 @Component({

@@ -5,7 +5,7 @@ import type {
   ProcessingProgress,
   SmartAssistantExtractedSettings,
 } from '@filesetu/shared-types';
-import { LucideCheckCircle2, LucideSparkles } from '@lucide/angular';
+import { LucideCheckCircle2, LucideSparkles } from '../../shared/icons/lucide-icons';
 import { FileProcessingApiService } from '../../core/services/file-processing-api.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ToastService } from '../../core/services/toast.service';

@@ -1,8 +1,6 @@
 <div class="flex min-h-screen flex-col bg-[var(--fs-bg)] text-[var(--fs-text)] antialiased">
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[10px] focus:bg-[var(--fs-primary)] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-white focus:shadow-[var(--fs-shadow-popover)] focus:ring-2 focus:ring-white/85 focus:outline-none"
-  >
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[10px] focus:bg-[var(--fs-primary)] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-white focus:shadow-[var(--fs-shadow-popover)] focus:ring-2 focus:ring-white/85 focus:outline-none">
     Skip to main content
   </a>
 
@@ -11,6 +9,7 @@
   <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
     <router-outlet />
   </main>
+
 
   <app-footer />
   <app-toast-container />

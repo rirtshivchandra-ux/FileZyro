@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { LucideAlertTriangle, LucideCheckCircle2, LucideInfo, LucideX, LucideXCircle } from '@lucide/angular';
+import { LucideAlertTriangle, LucideCheckCircle2, LucideInfo, LucideX, LucideXCircle } from '../icons/lucide-icons';
 import { ToastService } from '../../core/services/toast.service';
 
 @Component({

@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import type { ProcessingProgress } from '@filesetu/shared-types';
-import { LucideAlertCircle } from '@lucide/angular';
+import { LucideAlertCircle } from '../icons/lucide-icons';
 
 @Component({
   selector: 'app-processing-indicator',

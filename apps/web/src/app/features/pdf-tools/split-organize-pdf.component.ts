@@ -11,7 +11,7 @@ import {
   LucideTrash2,
   LucideUndo2,
   LucideX,
-} from '@lucide/angular';
+} from '../../shared/icons/lucide-icons';
 import {
   BrowserPdfEngineService,
   RenderedPdfPageThumb,

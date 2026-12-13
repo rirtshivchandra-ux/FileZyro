@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideArrowUpRight, LucideCheckCircle2 } from '@lucide/angular';
+import { LucideArrowUpRight, LucideCheckCircle2 } from '../shared/icons/lucide-icons';
 import { BrandConfigService } from '../core/services/brand-config.service';
 import { BrandLogoComponent } from '../shared/components/brand-logo.component';
 

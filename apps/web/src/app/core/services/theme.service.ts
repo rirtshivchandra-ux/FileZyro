@@ -20,6 +20,7 @@ export class ThemeService {
         window.matchMedia('(prefers-color-scheme: dark)').matches;
       const initial: ThemeMode = stored === 'dark' || stored === 'light' ? stored : systemDark ? 'dark' : 'light';
       this.theme.set(initial);
+      this.applyDomTheme(initial);
 
       if (typeof window.matchMedia === 'function') {
         const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,30 +32,36 @@ export class ThemeService {
     }
 
     effect(() => {
-      const mode = this.theme();
-      if (!isPlatformBrowser(this.platformId)) return;
-      const root = this.doc.documentElement;
-      root.classList.add('fs-theme-switching');
-      if (mode === 'dark') {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-      void root.offsetHeight;
-      requestAnimationFrame(() => root.classList.remove('fs-theme-switching'));
-      try {
-        localStorage.setItem(this.storageKey, mode);
-      } catch {
-        // ignore storage quota errors
-      }
+      this.applyDomTheme(this.theme());
     });
   }
 
+  private applyDomTheme(mode: ThemeMode): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const root = this.doc.documentElement;
+    root.classList.add('fs-theme-switching');
+    if (mode === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    void root.offsetHeight;
+    requestAnimationFrame(() => root.classList.remove('fs-theme-switching'));
+    try {
+      localStorage.setItem(this.storageKey, mode);
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
   toggle(): void {
-    this.theme.update((current) => (current === 'dark' ? 'light' : 'dark'));
+    const next: ThemeMode = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    this.applyDomTheme(next);
   }
 
   setTheme(mode: ThemeMode): void {
     this.theme.set(mode);
+    this.applyDomTheme(mode);
   }
 }

@@ -1,5 +1,5 @@
 import { Component, input, signal } from '@angular/core';
-import { LucideMoveHorizontal, LucideRotateCcw, LucideZoomIn, LucideZoomOut } from '@lucide/angular';
+import { LucideMoveHorizontal, LucideRotateCcw, LucideZoomIn, LucideZoomOut } from '../icons/lucide-icons';
 import { FsTooltipDirective } from '../ui/tooltip.directive';
 
 @Component({

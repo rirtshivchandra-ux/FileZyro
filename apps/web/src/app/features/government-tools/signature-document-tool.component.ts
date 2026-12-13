@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { FormsModule } from '@angular/forms';
 import { GOVERNMENT_DOCUMENT_PRESETS } from '@filesetu/processing-core';
 import type { GovernmentDocumentPreset, ProcessingProgress } from '@filesetu/shared-types';
-import { LucideDownload, LucideExternalLink, LucideFilePlus2, LucideShieldAlert } from '@lucide/angular';
+import { LucideDownload, LucideExternalLink, LucideFilePlus2, LucideShieldAlert } from '../../shared/icons/lucide-icons';
 import { FileProcessingApiService } from '../../core/services/file-processing-api.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ToastService } from '../../core/services/toast.service';

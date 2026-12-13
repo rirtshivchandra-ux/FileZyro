@@ -34,7 +34,7 @@ import {
   LucideSun,
   LucideUserCheck,
   LucideX,
-} from '@lucide/angular';
+} from '../shared/icons/lucide-icons';
 import { ThemeService } from '../core/services/theme.service';
 import { BrandLogoComponent } from '../shared/components/brand-logo.component';
 import { FsTooltipDirective } from '../shared/ui/tooltip.directive';

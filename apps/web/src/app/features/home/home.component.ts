@@ -32,7 +32,7 @@ import {
   LucideSparkles,
   LucideUpload,
   LucideUserCheck,
-} from '@lucide/angular';
+} from '../../shared/icons/lucide-icons';
 import { PendingFilesService } from '../../core/services/pending-files.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ThemeService } from '../../core/services/theme.service';

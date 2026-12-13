@@ -11,7 +11,7 @@ const existingNodeOpts = process.env['NODE_OPTIONS'] ?? '';
 const hasHeapLimit = existingNodeOpts.includes('--max-old-space-size');
 const nodeOptions = hasHeapLimit
   ? existingNodeOpts
-  : `${existingNodeOpts} --max-old-space-size=1024`.trim();
+  : `${existingNodeOpts} --max-old-space-size=640`.trim();
 
 const env = {
   ...process.env,

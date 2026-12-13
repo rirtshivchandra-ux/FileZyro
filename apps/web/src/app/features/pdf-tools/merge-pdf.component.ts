@@ -2,7 +2,7 @@ import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { ProcessingProgress } from '@filesetu/shared-types';
-import { LucideGripVertical } from '@lucide/angular';
+import { LucideGripVertical } from '../../shared/icons/lucide-icons';
 import { BrowserPdfEngineService } from '../../core/services/browser-pdf-engine.service';
 import { FileProcessingApiService } from '../../core/services/file-processing-api.service';
 import { PendingFilesService } from '../../core/services/pending-files.service';
