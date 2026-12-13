@@ -13,7 +13,7 @@ export const BRAND_CONFIG = new InjectionToken<BrandConfig>('BRAND_CONFIG', {
     brandName: 'FileZyro',
     tagline: 'Every File. Every Format. One Place.',
     apiBaseUrl: '/api/v1',
-    siteUrl: 'https://filezyro.local',
+    siteUrl: 'https://filezyro.com',
   }),
 });
 
