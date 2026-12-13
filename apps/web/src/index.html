@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FileZyro — Fast, Private Image &amp; PDF Processing</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resize, compress to exact KB, convert formats, and organize PDFs in your browser or via Sharp.">
+  <meta name="theme-color" content="#4F46E5">
+  <meta property="og:image" content="/brand-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('filezyro-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--fs-bg)] text-[var(--fs-text)] antialiased selection:bg-indigo-600/15 selection:text-indigo-700 dark:selection:text-indigo-300">
+  <app-root></app-root>
+</body>
+</html>

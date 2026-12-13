@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+tmp/
+.env
+*.log
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+Thumbs.db
+.agents/
