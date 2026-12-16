@@ -32,7 +32,9 @@ function loadDotEnv(envPath) {
 
 loadDotEnv(path.join(rootDir, '.env'));
 
-const apiEntry = path.join(rootDir, 'apps/api/dist/main.js');
+const apiBundle = path.join(rootDir, 'apps/api/dist/bundle.cjs');
+const apiMain = path.join(rootDir, 'apps/api/dist/main.js');
+const apiEntry = fs.existsSync(apiBundle) ? apiBundle : apiMain;
 const webEntry = path.join(rootDir, 'apps/web/dist/web/server/server.mjs');
 
 const apiPort = process.env['API_PORT'] || '3001';
