@@ -24,6 +24,14 @@ function resolveEsbuild() {
       // try next resolution root
     }
   }
+  try {
+    const webReq = createRequire(path.join(rootDir, 'apps', 'web', 'package.json'));
+    const ngBuildPkg = webReq.resolve('@angular/build/package.json');
+    const ngReq = createRequire(ngBuildPkg);
+    return ngReq('esbuild');
+  } catch {
+    // ignore
+  }
   throw new Error('Could not resolve esbuild from workspace root or apps/web.');
 }
 
