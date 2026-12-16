@@ -4,7 +4,8 @@ node_modules/
 .git/
 .angular/
 tmp/
-.env
+# Temporarily included for initial deployment; uncomment .env once variables are set in hosting panel
+# .env
 *.log
 playwright-report/
 test-results/
