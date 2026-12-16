@@ -65,4 +65,14 @@ for (const args of steps) {
   if (res.status !== 0) {
     process.exit(res.status ?? 1);
   }
+  if (args.includes('@filesetu/api')) {
+    console.log('\n==> Running: node scripts/bundle-api.mjs');
+    const bundleRes = spawnSync(process.execPath, [path.join(rootDir, 'scripts', 'bundle-api.mjs')], {
+      stdio: 'inherit',
+      env,
+    });
+    if (bundleRes.status !== 0) {
+      process.exit(bundleRes.status ?? 1);
+    }
+  }
 }
