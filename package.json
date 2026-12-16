@@ -23,6 +23,17 @@
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck"
   },
+  "pnpm": {
+    "supportedArchitectures": {
+      "os": [
+        "linux",
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ]
+    }
+  },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
     "typescript": "^5.8.2"
