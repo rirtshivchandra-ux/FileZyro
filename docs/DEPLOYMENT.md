@@ -14,9 +14,9 @@ Copy `.env.example` to `.env` and adjust as needed:
 | `CORS_ORIGINS` | `http://localhost:8080,http://localhost:4200` | Comma-separated allowed origins |
 | `MAX_FILE_SIZE_MB` | `50` | Maximum single upload file size (MB) |
 | `MAX_FILES_PER_REQUEST` | `20` | Maximum files per multipart request |
-| `MAX_IMAGE_PIXELS` | `100000000` | Sharp decompression bomb pixel cap |
+| `MAX_IMAGE_PIXELS` | `40000000` | Sharp decompression bomb pixel cap |
 | `MAX_PDF_PAGES` | `300` | Maximum PDF pages accepted per request |
-| `MAX_CONCURRENT_JOBS` | `4` | Concurrent server processing semaphore |
+| `MAX_CONCURRENT_JOBS` | `1` | Maximum concurrent uploads and server processing jobs |
 | `RATE_LIMIT_TTL_MS` | `60000` | Rate limiter window (ms) |
 | `RATE_LIMIT_MAX` | `60` | Requests per IP per window |
 | `TEMP_DIR` | `/tmp/filezyro` | Scoped temporary folder (swept automatically) |

@@ -5,6 +5,7 @@ import { PDFDocument } from 'pdf-lib';
 import sharp from 'sharp';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
+import { ProcessingConcurrencyService } from '../src/common/concurrency/processing-concurrency.service.js';
 import { GlobalHttpExceptionFilter } from '../src/common/filters/http-exception.filter.js';
 import { TempStorageService } from '../src/modules/storage/temp-storage.service.js';
 
@@ -286,28 +287,28 @@ describe('FileZyro API Integration Tests', () => {
     expect(fbPdf.getPageCount()).toBe(1);
   });
 
-  it('Handles concurrent requests cleanly and cleans temporary files', async () => {
+  it('Rejects uploads when capacity is reserved and cleans temporary files', async () => {
     const tempSvc = app.get(TempStorageService);
     const dir = await tempSvc.createScopedWorkDir();
     await tempSvc.writeTempBuffer(dir, 'txt', Buffer.from('temp'));
     await tempSvc.cleanupDir(dir);
 
-    const concurrent = await Promise.all([
-      request(app.getHttpServer())
+    const concurrency = app.get(ProcessingConcurrencyService);
+    expect(concurrency.tryAdmitRequest()).toBe(true);
+    try {
+      await request(app.getHttpServer())
         .post('/api/v1/image/resize')
         .field('width', '200')
-        .attach('file', sampleJpg, 'c1.jpg'),
-      request(app.getHttpServer())
-        .post('/api/v1/image/resize')
-        .field('width', '250')
-        .attach('file', sampleJpg, 'c2.jpg'),
-      request(app.getHttpServer())
-        .post('/api/v1/image/resize')
-        .field('width', '300')
-        .attach('file', sampleJpg, 'c3.jpg'),
-    ]);
-    for (const r of concurrent) {
-      expect(r.status).toBe(201);
+        .attach('file', sampleJpg, 'busy.jpg')
+        .expect(503);
+    } finally {
+      concurrency.releaseAdmittedRequest();
     }
+
+    await request(app.getHttpServer())
+      .post('/api/v1/image/resize')
+      .field('width', '300')
+      .attach('file', sampleJpg, 'available.jpg')
+      .expect(201);
   });
 });

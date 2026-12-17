@@ -19,21 +19,30 @@ export class SeoService {
   private readonly brand = inject(BrandConfigService);
 
   updatePageMeta(cfg: SeoPageConfig): void {
-    const canonicalUrl = `${this.brand.siteUrl}${cfg.path === '/' ? '' : cfg.path}`;
+    const siteUrl = `${this.brand.siteUrl.replace(/\/+$/, '')}/`;
+    const canonicalUrl = new URL(cfg.path === '/' ? '/' : cfg.path, siteUrl).toString();
+    const socialImageUrl = new URL('/brand-icon.png?v=3', siteUrl).toString();
     this.titleSvc.setTitle(cfg.title);
 
     this.metaSvc.updateTag({ name: 'description', content: cfg.description });
     if (cfg.keywords?.length) {
       this.metaSvc.updateTag({ name: 'keywords', content: cfg.keywords.join(', ') });
+    } else {
+      this.metaSvc.removeTag('name="keywords"');
     }
+    this.metaSvc.updateTag({ name: 'robots', content: 'index,follow,max-image-preview:large' });
     this.metaSvc.updateTag({ property: 'og:title', content: cfg.title });
     this.metaSvc.updateTag({ property: 'og:description', content: cfg.description });
     this.metaSvc.updateTag({ property: 'og:type', content: 'website' });
     this.metaSvc.updateTag({ property: 'og:url', content: canonicalUrl });
     this.metaSvc.updateTag({ property: 'og:site_name', content: this.brand.brandName });
-    this.metaSvc.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.metaSvc.updateTag({ property: 'og:locale', content: 'en_US' });
+    this.metaSvc.updateTag({ property: 'og:image', content: socialImageUrl });
+    this.metaSvc.updateTag({ property: 'og:image:alt', content: `${this.brand.brandName} logo` });
+    this.metaSvc.updateTag({ name: 'twitter:card', content: 'summary' });
     this.metaSvc.updateTag({ name: 'twitter:title', content: cfg.title });
     this.metaSvc.updateTag({ name: 'twitter:description', content: cfg.description });
+    this.metaSvc.updateTag({ name: 'twitter:image', content: socialImageUrl });
 
     let canonical = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

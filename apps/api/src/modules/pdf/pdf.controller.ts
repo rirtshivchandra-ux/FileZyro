@@ -7,12 +7,14 @@ import {
   Res,
   UploadedFile,
   UploadedFiles,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 import { ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { ProcessingConcurrencyService } from '../../common/concurrency/processing-concurrency.service.js';
+import { UploadAdmissionGuard } from '../../common/concurrency/upload-admission.guard.js';
 import { FileValidationService } from '../../common/validation/file-validation.service.js';
 import {
   PdfExtractPagesDto,
@@ -26,6 +28,7 @@ import { PdfBinaryOutput, PdfService } from './pdf.service.js';
 
 @ApiTags('PDF Processing')
 @Controller('pdf')
+@UseGuards(UploadAdmissionGuard)
 export class PdfController {
   constructor(
     private readonly pdfService: PdfService,

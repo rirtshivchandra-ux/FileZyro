@@ -5,11 +5,13 @@ import {
   Res,
   UploadedFile,
   UseInterceptors,
+  UseGuards,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { ProcessingConcurrencyService } from '../../common/concurrency/processing-concurrency.service.js';
+import { UploadAdmissionGuard } from '../../common/concurrency/upload-admission.guard.js';
 import { FileValidationService } from '../../common/validation/file-validation.service.js';
 import {
   ImageAdjustDto,
@@ -24,6 +26,7 @@ import { ImageProcessOutput, ImageService } from './image.service.js';
 
 @ApiTags('Image Processing')
 @Controller('image')
+@UseGuards(UploadAdmissionGuard)
 export class ImageController {
   constructor(
     private readonly imageService: ImageService,
