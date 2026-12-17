@@ -19,7 +19,7 @@ import {
   template: `
     <app-tool-workspace
       title="Passport & Exam Photo Maker"
-      subtitle="Create white-background passport photos, verified Indian exam uploads, or printable A4 multi-photo sheets."
+      subtitle="Prepare passport-style photos with available size presets or create printable A4 photo sheets. Confirm current requirements with the destination organization."
       accept="image/jpeg,image/png,image/webp"
       acceptHint="Supports JPEG, PNG, WebP · White canvas background & exact KB validation"
       [multiple]="false"
@@ -185,7 +185,7 @@ export class PassportPhotoMakerComponent implements OnInit, OnDestroy {
     this.seo.updatePageMeta({
       title: 'Indian Passport & Exam Photo Maker (SSC, UPSC, NEET, JEE, PAN) | FileZyro',
       description:
-        'Create white-background passport photos, A4 printable sheets, and verified Indian government exam photo sizes.',
+        'Prepare passport-style photos, printable sheets, and images using editable size presets. Confirm current requirements with the destination organization.',
       path: '/passport-photo-maker',
     });
     this.onPresetChange('passport-india-photo');
