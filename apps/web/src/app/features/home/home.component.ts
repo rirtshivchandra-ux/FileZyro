@@ -1,14 +1,10 @@
-import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
-  ElementRef,
   OnInit,
-  PLATFORM_ID,
-  afterNextRender,
   computed,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -35,7 +31,6 @@ import {
 } from '../../shared/icons/lucide-icons';
 import { PendingFilesService } from '../../core/services/pending-files.service';
 import { SeoService } from '../../core/services/seo.service';
-import { ThemeService } from '../../core/services/theme.service';
 
 interface FaqItem {
   q: string;
@@ -69,7 +64,7 @@ interface FaqItem {
   ],
   template: `
     <!-- Modern Practical Workspace Header -->
-    <section #homeRoot class="relative overflow-hidden border-b border-[var(--fs-border)] bg-[var(--fs-surface)]">
+    <section class="relative overflow-hidden border-b border-[var(--fs-border)] bg-[var(--fs-surface)]">
       <!-- Subtle ambient top wash -->
       <div
         class="pointer-events-none absolute -top-24 right-1/4 h-72 w-[520px] rounded-full bg-gradient-to-r from-indigo-500/[0.08] via-violet-500/[0.07] to-cyan-500/[0.06] blur-3xl"
@@ -82,7 +77,7 @@ interface FaqItem {
           <div class="space-y-4 lg:col-span-7">
             <div class="home-stagger">
               <h1 class="text-2xl font-semibold text-[var(--fs-text)] sm:text-[30px] leading-tight">
-                Every File. Every Format. One Place.
+                Free Online Image &amp; PDF Tools
               </h1>
               <p class="mt-1.5 max-w-2xl text-[14px] text-[var(--fs-text-muted)]">
                 Resize, compress to exact KB, convert formats, and organize PDFs. Browser-first processing with zero permanent storage.
@@ -374,12 +369,9 @@ interface FaqItem {
 })
 export class HomeComponent implements OnInit {
   private readonly seo = inject(SeoService);
-  private readonly theme = inject(ThemeService);
   private readonly pendingFiles = inject(PendingFilesService);
   private readonly router = inject(Router);
-  private readonly platformId = inject(PLATFORM_ID);
 
-  readonly homeRoot = viewChild<ElementRef<HTMLElement>>('homeRoot');
   readonly allToolsCount = TOOL_CATALOG.length;
   readonly heroDragOver = signal<boolean>(false);
   readonly searchQuery = signal<string>('');
@@ -457,36 +449,11 @@ export class HomeComponent implements OnInit {
     },
   ];
 
-  constructor() {
-    afterNextRender(async () => {
-      if (!isPlatformBrowser(this.platformId) || this.theme.prefersReducedMotion()) return;
-      const root = this.homeRoot()?.nativeElement;
-      if (!root) return;
-      const { gsap } = await import('gsap');
-      gsap.from(root.querySelectorAll('.home-stagger'), {
-        y: 10,
-        opacity: 0,
-        duration: 0.34,
-        stagger: 0.05,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-      });
-      gsap.from('.home-tool-card', {
-        y: 10,
-        opacity: 0,
-        duration: 0.32,
-        stagger: 0.035,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-      });
-    });
-  }
-
   ngOnInit(): void {
     this.seo.updatePageMeta({
-      title: 'FileZyro — Every File. Every Format. One Place.',
+      title: 'Free Online Image & PDF Tools | FileZyro',
       description:
-        'Resize, compress to exact KB, convert formats, and organize PDFs locally or via Sharp.',
+        'Resize images, compress to 20 KB or more, convert PNG to JPG, and merge PDFs with free online tools.',
       path: '/',
       keywords: ['image resizer', 'compress image to 50kb', 'merge pdf', 'passport photo maker'],
     });

@@ -126,6 +126,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '',
+    loadComponent: () =>
+      import('./features/home/not-found.component').then((m) => m.NotFoundComponent),
   },
 ];

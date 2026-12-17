@@ -14,6 +14,18 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 const apiInternalUrl = new URL(process.env['API_INTERNAL_URL'] || 'http://127.0.0.1:3001');
 
+app.use((req, res, next) => {
+  const host = req.hostname.toLowerCase();
+  const forwardedProto = req.get('x-forwarded-proto')?.split(',')[0].trim().toLowerCase();
+  const isHttps = req.secure || forwardedProto === 'https';
+
+  if (host === 'www.filezyro.com' || (host === 'filezyro.com' && !isHttps)) {
+    res.redirect(301, `https://filezyro.com${req.originalUrl}`);
+    return;
+  }
+  next();
+});
+
 /**
  * Forward /api requests to the NestJS backend when running SSR standalone without Nginx
  */
@@ -53,9 +65,16 @@ app.use('/api', (req, res) => {
  */
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
+    maxAge: 0,
     index: false,
     redirect: false,
+    setHeaders: (response, filePath) => {
+      if (/-[A-Z0-9]{8}\.(?:m?js|css)$/i.test(filePath)) {
+        response.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (/\.html$/i.test(filePath)) {
+        response.setHeader('Cache-Control', 'no-cache');
+      }
+    },
   }),
 );
 

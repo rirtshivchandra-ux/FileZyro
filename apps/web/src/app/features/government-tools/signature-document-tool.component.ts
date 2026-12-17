@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { GOVERNMENT_DOCUMENT_PRESETS } from '@filesetu/processing-core';
 import type { GovernmentDocumentPreset, ProcessingProgress } from '@filesetu/shared-types';
 import { LucideDownload, LucideExternalLink, LucideFilePlus2, LucideShieldAlert } from '../../shared/icons/lucide-icons';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { FileProcessingApiService } from '../../core/services/file-processing-api.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -205,6 +206,7 @@ import {
   `,
 })
 export class SignatureDocumentToolComponent implements OnInit, OnDestroy {
+  private readonly analytics = inject(AnalyticsService);
   private readonly seo = inject(SeoService);
   private readonly api = inject(FileProcessingApiService);
   private readonly toast = inject(ToastService);
@@ -356,14 +358,17 @@ export class SignatureDocumentToolComponent implements OnInit, OnDestroy {
   async combineFrontBack(): Promise<void> {
     if (!this.frontFile() || !this.backFile()) return;
     this.fbLoading.set(true);
+    this.analytics.trackToolEvent('tool_processing_started', 'Front and back document PDF');
     try {
       const fd = new FormData();
       fd.append('front', this.frontFile()!);
       fd.append('back', this.backFile()!);
       const res = await this.api.postMultipartBinary('/document/front-back-pdf', fd);
       this.fbPdfBlob.set(res.blob);
+      this.analytics.trackToolEvent('tool_processing_success', 'Front and back document PDF');
       this.toast.show('success', 'Combined PDF ready', 'Front and back placed onto one A4 page.');
     } catch (err) {
+      this.analytics.trackToolEvent('tool_processing_failure', 'Front and back document PDF');
       this.toast.show('error', 'Failed to generate PDF', (err as Error).message);
     } finally {
       this.fbLoading.set(false);
@@ -378,6 +383,7 @@ export class SignatureDocumentToolComponent implements OnInit, OnDestroy {
     a.href = url;
     a.download = 'filezyro-front-back-document.pdf';
     a.click();
+    this.analytics.trackToolEvent('tool_download_started', 'Front and back document PDF');
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }

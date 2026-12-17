@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideArrowUpRight, LucideCheckCircle2 } from '../shared/icons/lucide-icons';
+import { AnalyticsService } from '../core/services/analytics.service';
 import { BrandConfigService } from '../core/services/brand-config.service';
 import { BrandLogoComponent } from '../shared/components/brand-logo.component';
 
@@ -93,11 +94,51 @@ import { BrandLogoComponent } from '../shared/components/brand-logo.component';
             <span class="fs-tag !text-[var(--fs-text-muted)]">PDF.js</span>
           </div>
         </div>
+
+        <div class="mt-4 border-t border-[var(--fs-border)] pt-4">
+          <button
+            type="button"
+            class="text-xs font-medium text-[var(--fs-text-muted)] underline-offset-4 hover:text-[var(--fs-text)] hover:underline"
+            [attr.aria-expanded]="showAnalyticsPreferences()"
+            aria-controls="analytics-preferences"
+            (click)="showAnalyticsPreferences.update((visible) => !visible)"
+          >
+            Analytics preferences
+          </button>
+          @if (showAnalyticsPreferences()) {
+            <div id="analytics-preferences" class="mt-3 max-w-2xl rounded-[10px] border border-[var(--fs-border)] bg-[var(--fs-bg)] p-4">
+              <p class="text-xs leading-5 text-[var(--fs-text-muted)]">
+                Optional GA4 analytics only loads after you allow it. FileZyro does not send uploaded files, filenames, or document contents to analytics.
+              </p>
+              @if (!analytics.isConfigured()) {
+                <p class="mt-2 text-xs text-[var(--fs-text-subtle)]">No valid GA4 measurement ID is configured for this build, so no analytics tags will load.</p>
+              }
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" class="fs-btn fs-btn-secondary" (click)="chooseAnalytics('granted')">
+                  Allow analytics
+                </button>
+                <button type="button" class="fs-btn fs-btn-secondary" (click)="chooseAnalytics('denied')">
+                  Reject analytics
+                </button>
+                <span class="self-center text-xs text-[var(--fs-text-subtle)]">
+                  Current choice: {{ analytics.consent() }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
       </div>
     </footer>
   `,
 })
 export class FooterComponent {
   readonly brand = inject(BrandConfigService);
+  readonly analytics = inject(AnalyticsService);
   readonly year = new Date().getFullYear();
+  readonly showAnalyticsPreferences = signal(false);
+
+  chooseAnalytics(choice: 'granted' | 'denied'): void {
+    this.analytics.setConsent(choice);
+    this.showAnalyticsPreferences.set(false);
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { formatBytes } from '@filesetu/processing-core';
 import type {
@@ -6,6 +6,7 @@ import type {
   ImageCompressDiagnostics,
   ProcessingProgress,
 } from '@filesetu/shared-types';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import {
   LucideArchive,
   LucideArrowLeft,
@@ -278,7 +279,7 @@ export interface ProcessedResultItem {
                 <button
                   type="button"
                   [disabled]="!canProcess()"
-                  (click)="processRequested.emit()"
+                  (click)="requestProcessing()"
                   class="fs-btn fs-btn-lg fs-btn-primary flex-1"
                 >
                   <span>{{ actionLabel() }}</span>
@@ -329,7 +330,7 @@ export interface ProcessedResultItem {
               @if (results().length > 1) {
                 <button
                   type="button"
-                  (click)="downloadAllZipRequested.emit()"
+                  (click)="requestZipDownload()"
                   class="fs-btn fs-btn-primary min-h-[42px] sm:min-h-[36px]"
                 >
                   <svg lucideArchive [size]="15" aria-hidden="true"></svg>
@@ -420,7 +421,7 @@ export interface ProcessedResultItem {
             <button
               type="button"
               [disabled]="!canProcess()"
-              (click)="processRequested.emit()"
+              (click)="requestProcessing()"
               class="fs-btn fs-btn-lg min-h-[44px] fs-btn-primary flex-1"
             >
               {{ actionLabel() }}
@@ -440,6 +441,7 @@ export interface ProcessedResultItem {
   `,
 })
 export class ToolWorkspaceComponent {
+  private readonly analytics = inject(AnalyticsService);
   readonly title = input.required<string>();
   readonly subtitle = input.required<string>();
   readonly accept = input<string>('image/*');
@@ -466,6 +468,19 @@ export class ToolWorkspaceComponent {
   readonly dragOver = signal<boolean>(false);
   readonly activeFileId = signal<string | null>(null);
   readonly Math = Math;
+  private previousStatus: 'idle' | 'processing' | 'done' | 'error' = 'idle';
+
+  constructor() {
+    effect(() => {
+      const currentStatus = this.status();
+      if (this.previousStatus === 'processing' && currentStatus === 'done') {
+        this.analytics.trackToolEvent('tool_processing_success', this.title());
+      } else if (this.previousStatus === 'processing' && currentStatus === 'error') {
+        this.analytics.trackToolEvent('tool_processing_failure', this.title());
+      }
+      this.previousStatus = currentStatus;
+    });
+  }
 
   readonly activeFile = computed(() => {
     const list = this.files();
@@ -522,12 +537,23 @@ export class ToolWorkspaceComponent {
     return formatBytes(bytes);
   }
 
+  requestProcessing(): void {
+    this.analytics.trackToolEvent('tool_processing_started', this.title());
+    this.processRequested.emit();
+  }
+
+  requestZipDownload(): void {
+    this.analytics.trackToolEvent('tool_download_started', this.title());
+    this.downloadAllZipRequested.emit();
+  }
+
   downloadOne(res: ProcessedResultItem): void {
     const url = URL.createObjectURL(res.blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = res.metadata.fileName;
     a.click();
+    this.analytics.trackToolEvent('tool_download_started', this.title());
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }
