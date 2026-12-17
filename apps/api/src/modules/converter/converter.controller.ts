@@ -5,18 +5,21 @@ import {
   Post,
   Res,
   UploadedFiles,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { ProcessingConcurrencyService } from '../../common/concurrency/processing-concurrency.service.js';
+import { UploadAdmissionGuard } from '../../common/concurrency/upload-admission.guard.js';
 import { FileValidationService } from '../../common/validation/file-validation.service.js';
 import { ConverterService } from './converter.service.js';
 import { ImageToPdfDto } from './dto/converter.dto.js';
 
 @ApiTags('Converters')
 @Controller('convert')
+@UseGuards(UploadAdmissionGuard)
 export class ConverterController {
   constructor(
     private readonly converterService: ConverterService,

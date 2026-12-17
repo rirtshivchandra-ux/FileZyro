@@ -285,12 +285,13 @@ export class ImageService {
       iterations++;
       const mid = Math.floor((low + high) / 2);
       const res = await renderCandidate(mid, 1);
-      if (!smallestCandidate || res.data.length < smallestCandidate.data.length) {
+      if (!bestUnderMax && (!smallestCandidate || res.data.length < smallestCandidate.data.length)) {
         smallestCandidate = { ...res, quality: mid };
       }
 
       if (res.data.length <= upperLimit) {
         bestUnderMax = { ...res, quality: mid };
+        smallestCandidate = null;
         low = mid + 1; // push higher for maximum practical quality
       } else {
         high = mid - 1;

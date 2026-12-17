@@ -50,11 +50,12 @@ export class DocumentService {
       iterations++;
       const mid = Math.floor((low + high) / 2);
       const buf = await pipelineFactory(mid).toBuffer();
-      if (!smallest || buf.length < smallest.buffer.length) {
+      if (!best && (!smallest || buf.length < smallest.buffer.length)) {
         smallest = { buffer: buf, quality: mid };
       }
       if (buf.length <= maxBytes) {
         best = { buffer: buf, quality: mid };
+        smallest = null;
         low = mid + 1;
       } else {
         high = mid - 1;
