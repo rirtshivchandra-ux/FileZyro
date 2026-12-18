@@ -26,5 +26,6 @@ export const serverRoutes: ServerRoute[] = [
   ...publicSeoPaths.map(
     (path): ServerRoute => ({ path, renderMode: RenderMode.Prerender }),
   ),
-  { path: '**', renderMode: RenderMode.Server, status: 404 },
+  // Prerenders the not-found page to 404.html; IIS serves it with an HTTP 404 status.
+  { path: '**', renderMode: RenderMode.Prerender },
 ];
