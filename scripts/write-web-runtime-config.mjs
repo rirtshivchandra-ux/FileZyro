@@ -1,4 +1,5 @@
-import { writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,3 +15,19 @@ const outputPath = path.join(rootDir, 'apps', 'web', 'dist', 'web', 'browser', '
 const config = JSON.stringify({ ga4MeasurementId: measurementId });
 writeFileSync(outputPath, `window.__FILEZYRO_CONFIG__ = Object.freeze(${config});\n`, 'utf8');
 console.log(`Wrote browser runtime config (${measurementId ? 'GA4 configured' : 'GA4 disabled'}).`);
+
+// Deployment marker: curl https://filezyro.com/version.json to confirm which build is live.
+let commit = 'unknown';
+try {
+  commit = execSync('git rev-parse --short HEAD', { cwd: rootDir }).toString().trim();
+} catch {}
+const pkg = JSON.parse(readFileSync(path.join(rootDir, 'apps', 'web', 'package.json'), 'utf8'));
+const version = {
+  app: 'filezyro-web',
+  version: pkg.version,
+  commit,
+  builtAt: new Date().toISOString(),
+  renderMode: 'static-prerender',
+};
+writeFileSync(path.join(path.dirname(outputPath), 'version.json'), JSON.stringify(version, null, 2) + '\n', 'utf8');
+console.log(`Wrote version.json (${version.version}+${commit}, ${version.builtAt}).`);

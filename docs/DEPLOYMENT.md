@@ -29,17 +29,19 @@ Copy `.env.example` to `.env` and adjust as needed:
 - **4000** (`web`): Internal Angular SSR server (`server.mjs`)
 - **3001** (`api`): Internal NestJS API (`GET /api/v1/health`, Swagger at `/api/docs`)
 
-## Angular SEO Rendering and Windows/IIS Deployment
+## Angular Prerendering and Windows/IIS Deployment
 
-The Angular production build prerenders the 19 public URLs in `apps/web/public/sitemap.xml` and retains the Node SSR server for deployments that run Node. Hydration remains enabled. After `pnpm --filter @filesetu/web build`, deploy the contents of `apps/web/dist/web/browser` as the IIS site root when using SmarterASP.NET static hosting; do not deploy the parent `dist/web` directory as the site root.
+The Angular production build uses `outputMode: "static"` and prerenders the 19 public URLs in `apps/web/public/sitemap.xml`; hydration remains enabled for those generated pages. Build with `pnpm --filter @filesetu/web build`. Deploy the **contents** of `apps/web/dist/web/browser` as the IIS site root, including `web.config`, `index.html`, each route directory and its `index.html`, `404.html`, assets, `runtime-config.js`, `sitemap.xml`, `robots.txt`, and the Google verification file. Do not deploy the parent `dist/web` directory or configure IIS to serve `index.csr.html`.
 
-The copied `web.config` serves each prerendered route's `index.html`, redirects HTTP and `www.filezyro.com` to `https://filezyro.com`, serves `.mjs` workers with a JavaScript MIME type, and returns a real 404 for paths outside the public route list. The static IIS deployment requires the IIS URL Rewrite module. Confirm the module is enabled and TLS is active for both domain variants in the SmarterASP.NET control panel. The configuration is a deployable source file only; it does not change the live hosting account until published.
+The IIS rewrite rules serve only the enumerated prerendered route files before any application fallback. The root route uses `/index.html`; each named route maps to its own `/<route>/index.html`. There is deliberately no catch-all SPA rewrite: unknown paths return HTTP 404. `/api` is not rewritten by these static-page rules; preserve the existing SmarterASP.NET IIS/API reverse-proxy mapping to the NestJS API when publishing the static frontend.
+
+The copied `web.config` redirects HTTP and `www.filezyro.com` to `https://filezyro.com`, serves `.mjs` workers with a JavaScript MIME type, and returns a real 404 for paths outside the public route list. Static IIS deployment requires the IIS URL Rewrite module. Confirm that it is enabled, that the existing API mapping remains active, and that TLS is active for both domain variants in the SmarterASP.NET control panel. The configuration is a deployable source file only; it does not change live hosting until published.
 
 For the static IIS site, enable IIS static compression (and Brotli where supported) and configure caching at the host: use `public, max-age=31536000, immutable` for fingerprinted JS/CSS bundles, and `no-cache` or a short revalidation period for route `index.html` files and `runtime-config.js`. Keep `sitemap.xml` and `robots.txt` refreshable. The Node SSR server applies these cache policies itself.
 
-Alternatively, deploy the full SSR output and run `node apps/web/dist/web/server/server.mjs` on a Node-capable host. It serves the prerendered pages, renders other requests through Angular SSR, returns HTTP 404 for unknown paths, and applies long-lived immutable caching only to hashed JS/CSS while requiring HTML revalidation.
+The static output is intended for SmarterASP.NET/IIS and does not include an Angular Node SSR server. If deploying to a separate Node-capable host instead, use a server-rendered build configuration rather than this IIS static deployment.
 
-After publishing, verify every sitemap URL returns its route-specific HTML, title, H1 and canonical URL without JavaScript; check that a random unknown path returns HTTP 404, `robots.txt` and the Google verification file remain reachable, and both `www` and HTTP requests redirect to the preferred HTTPS host. Do not configure a catch-all IIS rewrite to the homepage, because that would turn unknown paths into soft 404s.
+After publishing, use raw HTTP requests (without JavaScript) to verify every sitemap URL returns its route-specific title, description, H1, canonical URL, JSON-LD, and page content. Check that a random unknown path returns HTTP 404, `robots.txt`, the sitemap, and Google verification file remain reachable, `/api` still reaches NestJS, and both `www` and HTTP requests redirect to the preferred HTTPS host.
 
 ### GA4 Configuration and Consent
 
