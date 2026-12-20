@@ -76,3 +76,18 @@ Then open `http://localhost:8080` (and Swagger at `http://localhost:8080/api/doc
 - **PDF Optimization & Encryption**: `pdf-lib` provides structural object-stream optimization (`POST /api/v1/pdf/optimize`) but does not perform lossy image downsampling or PDF encryption. `AdvancedPdfEngine` in `@filesetu/shared-types` and `PdfService.registerAdvancedEngine()` are designed to plug in Ghostscript or `qpdf` in Phase 5 after license and security review.
 - **Animated Images**: Sharp & Canvas decode the primary frame when converting animated GIF/WebP files to static formats.
 - **Government Form Presets**: Official portal specifications change periodically (including live webcam capture requirements). Each preset stores `sourceName`, `sourceUrl`, and `lastVerifiedDate` and should always be double-checked against the latest official notification.
+
+## Deploying the frontend and the API separately
+
+The repo can still be deployed as one Node app (`pnpm build` / `pnpm start`), but the two halves are independent:
+
+**Frontend (static site, ~2 MB zip, no Node needed)**
+1. `pnpm package:web` creates `deploy/filezyro-web.zip` (contents of `apps/web/dist/web/browser`).
+2. Upload and extract it into the IIS site root so `web.config` and `index.html` sit at the top. Overwrite existing files.
+3. Check `/version.json` (`version`, `pages`).
+4. API on another host or subdomain? Build with `FILEZYRO_API_BASE_URL=https://api.example.com/api/v1 pnpm package:web`. Without it the site calls the same-origin `/api/v1`.
+
+**Backend (NestJS API only)**
+1. `pnpm build:api-only` bundles `apps/api/dist/bundle.cjs` (it carries its own `node_modules`).
+2. `pnpm start:api` runs just the API (reads `.env`; `PORT`/`API_PORT`, default 3001).
+3. Set `CORS_ORIGINS` to the site origins (for example `https://filezyro.com,https://www.filezyro.com`) when the API is on a different origin. Other origins are rejected.

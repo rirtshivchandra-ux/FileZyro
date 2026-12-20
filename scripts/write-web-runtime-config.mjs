@@ -12,9 +12,15 @@ if (measurementId && !/^G-[A-Z0-9]{10}$/i.test(measurementId)) {
 }
 
 const outputPath = path.join(rootDir, 'apps', 'web', 'dist', 'web', 'browser', 'runtime-config.js');
-const config = JSON.stringify({ ga4MeasurementId: measurementId });
+// Optional: point the frontend at a separately hosted API, e.g. https://api.filezyro.com/api/v1
+const apiBaseUrl = (process.env['FILEZYRO_API_BASE_URL'] ?? '').trim().replace(/\/+$/, '');
+if (apiBaseUrl && !/^https?:\/\/[^\s]+$/.test(apiBaseUrl)) {
+  console.error('FILEZYRO_API_BASE_URL must be an absolute http(s) URL, e.g. https://api.filezyro.com/api/v1.');
+  process.exit(1);
+}
+const config = JSON.stringify(apiBaseUrl ? { ga4MeasurementId: measurementId, apiBaseUrl } : { ga4MeasurementId: measurementId });
 writeFileSync(outputPath, `window.__FILEZYRO_CONFIG__ = Object.freeze(${config});\n`, 'utf8');
-console.log(`Wrote browser runtime config (${measurementId ? 'GA4 configured' : 'GA4 disabled'}).`);
+console.log(`Wrote browser runtime config (${measurementId ? 'GA4 configured' : 'GA4 disabled'}, API: ${apiBaseUrl || 'same-origin /api/v1'}).`);
 
 // Deployment marker: curl https://filezyro.com/version.json to confirm which build is live.
 let commit = 'unknown';
