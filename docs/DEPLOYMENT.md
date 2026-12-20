@@ -43,6 +43,14 @@ The static output is intended for SmarterASP.NET/IIS and does not include an Ang
 
 After publishing, use raw HTTP requests (without JavaScript) to verify every sitemap URL returns its route-specific title, description, H1, canonical URL, JSON-LD, and page content. Check that a random unknown path returns HTTP 404, `robots.txt`, the sitemap, and Google verification file remain reachable, `/api` still reaches NestJS, and both `www` and HTTP requests redirect to the preferred HTTPS host.
 
+### Adding a new tool (single source of truth)
+
+Register the tool once in `packages/processing-core/src/` (`utility-tools-catalog.ts` for browser-only tools, or `tools-catalog.ts`), add its route in `apps/web/src/app/app.routes.ts`, and add its guide text to `utility-seo-content.ts`. The web build then runs `scripts/generate-seo-files.mjs`, which regenerates `public/sitemap.xml` and the IIS "Serve prerendered Angular routes" rule in `public/web.config`, and `app.routes.server.ts` prerenders every catalog route. Build the packages first (`pnpm build:packages`) because the generator reads `packages/processing-core/dist`. Commit the regenerated `sitemap.xml` and `web.config`.
+
+Run `pnpm test:e2e` to check the built site: `scripts/serve-static.mjs` serves `dist/web/browser` with the same route rules as `web.config` (unknown paths return 404) and proxies `/api` to NestJS.
+
+After each deployment, `https://filezyro.com/version.json` shows the version, commit and build time that is live.
+
 ### GA4 Configuration and Consent
 
 GA4 is disabled by default and no measurement ID is supplied by the source. To configure one at build time, set `FILEZYRO_GA4_MEASUREMENT_ID` to a valid `G-...` ID before building. The build writes the public ID into `runtime-config.js`; it is not a secret. The app does not load Google's tag or send page views/events until a visitor explicitly opts in through **Analytics preferences** in the footer. Visitors can also reject or withdraw consent. SPA page views are emitted once per route, and tool events contain only the static tool name and event type—never uploaded content, filenames, user-entered settings, or errors.

@@ -1,6 +1,16 @@
 export * from './engines.js';
 
-export type ToolCategory = 'image' | 'pdf' | 'convert' | 'government' | 'assistant';
+export type ToolCategory =
+  | 'image'
+  | 'pdf'
+  | 'convert'
+  | 'government'
+  | 'assistant'
+  | 'document'
+  | 'calculator'
+  | 'student'
+  | 'business'
+  | 'developer';
 
 export type ProcessingLocation = 'browser' | 'server' | 'hybrid';
 
@@ -14,6 +24,8 @@ export interface ToolDefinition {
   icon: string;
   processingLocation: ProcessingLocation;
   popular?: boolean;
+  /** ISO date (YYYY-MM-DD) the tool was added; drives the "Recently added" list. */
+  addedOn?: string;
   seoTitle: string;
   seoDescription: string;
   keywords: string[];

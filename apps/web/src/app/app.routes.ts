@@ -125,6 +125,136 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'qr-code-generator',
+    loadComponent: () =>
+      import('./features/utility-tools/qr-code-generator.component').then((m) => m.QrCodeGeneratorComponent),
+  },
+  {
+    path: 'word-counter',
+    loadComponent: () =>
+      import('./features/utility-tools/word-counter.component').then((m) => m.WordCounterComponent),
+  },
+  {
+    path: 'age-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/age-calculator.component').then((m) => m.AgeCalculatorComponent),
+  },
+  {
+    path: 'percentage-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/percentage-calculator.component').then((m) => m.PercentageCalculatorComponent),
+  },
+  {
+    path: 'unit-converter',
+    loadComponent: () =>
+      import('./features/utility-tools/unit-converter.component').then((m) => m.UnitConverterComponent),
+  },
+  {
+    path: 'date-difference-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/date-difference-calculator.component').then((m) => m.DateDifferenceCalculatorComponent),
+  },
+  {
+    path: 'time-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/time-calculator.component').then((m) => m.TimeCalculatorComponent),
+  },
+  {
+    path: 'text-case-converter',
+    loadComponent: () =>
+      import('./features/utility-tools/text-case-converter.component').then((m) => m.TextCaseConverterComponent),
+  },
+  {
+    path: 'password-generator',
+    loadComponent: () =>
+      import('./features/utility-tools/password-generator.component').then((m) => m.PasswordGeneratorComponent),
+  },
+  {
+    path: 'color-picker',
+    loadComponent: () =>
+      import('./features/utility-tools/color-picker.component').then((m) => m.ColorPickerComponent),
+  },
+  {
+    path: 'gst-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/gst-calculator.component').then((m) => m.GstCalculatorComponent),
+  },
+  {
+    path: 'emi-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/emi-calculator.component').then((m) => m.EmiCalculatorComponent),
+  },
+  {
+    path: 'salary-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/salary-calculator.component').then((m) => m.SalaryCalculatorComponent),
+  },
+  {
+    path: 'discount-calculator',
+    loadComponent: () =>
+      import('./features/utility-tools/discount-calculator.component').then((m) => m.DiscountCalculatorComponent),
+  },
+  {
+    path: 'currency-converter',
+    loadComponent: () =>
+      import('./features/utility-tools/currency-converter.component').then((m) => m.CurrencyConverterComponent),
+  },
+  {
+    path: 'typing-speed-test',
+    loadComponent: () =>
+      import('./features/utility-tools/typing-speed-test.component').then((m) => m.TypingSpeedTestComponent),
+  },
+  {
+    path: 'resume-builder',
+    loadComponent: () =>
+      import('./features/utility-tools/resume-builder.component').then((m) => m.ResumeBuilderComponent),
+  },
+  {
+    path: 'invoice-generator',
+    loadComponent: () =>
+      import('./features/utility-tools/invoice-generator.component').then((m) => m.InvoiceGeneratorComponent),
+  },
+  {
+    path: 'signature-maker',
+    loadComponent: () =>
+      import('./features/utility-tools/signature-maker.component').then((m) => m.SignatureMakerComponent),
+  },
+  {
+    path: 'add-page-numbers-to-pdf',
+    loadComponent: () =>
+      import('./features/utility-tools/add-page-numbers-to-pdf.component').then((m) => m.AddPageNumbersToPdfComponent),
+  },
+  {
+    path: 'image-watermark',
+    loadComponent: () =>
+      import('./features/utility-tools/image-watermark.component').then((m) => m.ImageWatermarkComponent),
+  },
+  {
+    path: 'csv-to-json',
+    loadComponent: () =>
+      import('./features/utility-tools/csv-to-json.component').then((m) => m.CsvToJsonComponent),
+  },
+  {
+    path: 'json-to-excel',
+    loadComponent: () =>
+      import('./features/utility-tools/json-to-excel.component').then((m) => m.JsonToExcelComponent),
+  },
+  {
+    path: 'excel-to-json',
+    loadComponent: () =>
+      import('./features/utility-tools/excel-to-json.component').then((m) => m.ExcelToJsonComponent),
+  },
+  {
+    path: 'json-to-table',
+    loadComponent: () =>
+      import('./features/utility-tools/json-to-table.component').then((m) => m.JsonToTableComponent),
+  },
+  {
+    path: 'word-to-pdf',
+    loadComponent: () =>
+      import('./features/utility-tools/word-to-pdf.component').then((m) => m.WordToPdfComponent),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('./features/home/not-found.component').then((m) => m.NotFoundComponent),

@@ -60,7 +60,7 @@ import {
             <div class="flex items-center justify-between gap-2">
               <span class="font-semibold text-[var(--fs-text)]">{{ p.name }}</span>
               <span class="fs-tag tabular-nums !text-[var(--fs-success)] !bg-[var(--fs-success-muted)] !border-emerald-500/30">
-                Verified {{ p.lastVerifiedDate }}
+                Preset reviewed {{ p.lastVerifiedDate }}
               </span>
             </div>
             <p class="text-[var(--fs-text-muted)] tabular-nums">
@@ -75,22 +75,22 @@ import {
                 <svg lucideExternalLink [size]="11"></svg>
               </a>
             </p>
-            <p class="text-[11px] text-[var(--fs-text-subtle)]">{{ p.verificationNote }}</p>
+            <p class="text-[11px] text-[var(--fs-text-subtle)]">{{ p.verificationNote }} Always confirm against the official source before submitting.</p>
           </div>
         }
 
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="fs-label">Width</label>
-            <input type="number" step="any" [ngModel]="width()" (ngModelChange)="width.set(+$event)" class="fs-input !h-8 !text-[12px] tabular-nums" />
+            <label for="ppWidth" class="fs-label">Width</label>
+            <input id="ppWidth" type="number" step="any" [ngModel]="width()" (ngModelChange)="width.set(+$event)" class="fs-input !h-8 !text-[12px] tabular-nums" />
           </div>
           <div>
-            <label class="fs-label">Height</label>
-            <input type="number" step="any" [ngModel]="height()" (ngModelChange)="height.set(+$event)" class="fs-input !h-8 !text-[12px] tabular-nums" />
+            <label for="ppHeight" class="fs-label">Height</label>
+            <input id="ppHeight" type="number" step="any" [ngModel]="height()" (ngModelChange)="height.set(+$event)" class="fs-input !h-8 !text-[12px] tabular-nums" />
           </div>
           <div>
-            <label class="fs-label">Unit</label>
-            <select [ngModel]="unit()" (ngModelChange)="unit.set($event)" class="fs-select !h-8 !text-[12px]">
+            <label for="ppUnit" class="fs-label">Unit</label>
+            <select id="ppUnit" [ngModel]="unit()" (ngModelChange)="unit.set($event)" class="fs-select !h-8 !text-[12px]">
               <option value="cm">cm</option>
               <option value="mm">mm</option>
               <option value="in">in</option>
@@ -101,30 +101,30 @@ import {
 
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="fs-label">DPI</label>
-            <input type="number" [ngModel]="dpi()" (ngModelChange)="dpi.set(+$event)" class="fs-input !h-8 !text-[12px] tabular-nums" />
+            <label for="ppDpi" class="fs-label">DPI</label>
+            <input id="ppDpi" type="number" [ngModel]="dpi()" (ngModelChange)="dpi.set(+$event)" class="fs-input !h-8 !text-[12px] tabular-nums" />
           </div>
           <div>
-            <label class="fs-label">Min KB</label>
-            <input type="number" [ngModel]="minKb()" (ngModelChange)="minKb.set($event ? +$event : null)" class="fs-input !h-8 !text-[12px] tabular-nums" />
+            <label for="ppMin" class="fs-label">Min KB</label>
+            <input id="ppMin" type="number" [ngModel]="minKb()" (ngModelChange)="minKb.set($event ? +$event : null)" class="fs-input !h-8 !text-[12px] tabular-nums" />
           </div>
           <div>
-            <label class="fs-label">Max KB</label>
-            <input type="number" [ngModel]="maxKb()" (ngModelChange)="maxKb.set($event ? +$event : null)" class="fs-input !h-8 !text-[12px] tabular-nums" />
+            <label for="ppMax" class="fs-label">Max KB</label>
+            <input id="ppMax" type="number" [ngModel]="maxKb()" (ngModelChange)="maxKb.set($event ? +$event : null)" class="fs-input !h-8 !text-[12px] tabular-nums" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="fs-label">Canvas Fit</label>
-            <select [ngModel]="fit()" (ngModelChange)="fit.set($event)" class="fs-select !h-8 !text-[12px]">
+            <label for="ppFit" class="fs-label">Canvas Fit</label>
+            <select id="ppFit" [ngModel]="fit()" (ngModelChange)="fit.set($event)" class="fs-select !h-8 !text-[12px]">
               <option value="cover">Fill Frame (Crop Edges)</option>
               <option value="contain">Fit Inside White Canvas</option>
             </select>
           </div>
           <div>
-            <label class="fs-label">Background</label>
-            <input type="text" [ngModel]="backgroundColor()" (ngModelChange)="backgroundColor.set($event)" class="fs-input !h-8 !text-[12px] font-mono" />
+            <label for="ppBg" class="fs-label">Background</label>
+            <input id="ppBg" type="text" [ngModel]="backgroundColor()" (ngModelChange)="backgroundColor.set($event)" class="fs-input !h-8 !text-[12px] font-mono" />
           </div>
         </div>
 
@@ -135,8 +135,8 @@ import {
           </label>
           @if (a4Sheet()) {
             <div class="flex items-center gap-2.5">
-              <label class="text-[12px] text-[var(--fs-text-muted)]">Copies:</label>
-              <input type="number" min="2" max="20" [ngModel]="sheetCopies()" (ngModelChange)="sheetCopies.set(+$event)" class="fs-input !h-8 !w-20 !text-[12px] tabular-nums" />
+              <label for="ppCopies" class="text-[12px] text-[var(--fs-text-muted)]">Copies:</label>
+              <input id="ppCopies" type="number" min="2" max="20" [ngModel]="sheetCopies()" (ngModelChange)="sheetCopies.set(+$event)" class="fs-input !h-8 !w-20 !text-[12px] tabular-nums" />
             </div>
           }
         </div>
@@ -219,7 +219,7 @@ export class PassportPhotoMakerComponent implements OnInit, OnDestroy {
     this.reset();
     this.files.set([
       {
-        id: file.name,
+        id: file.name + ":" + file.size,
         file,
         previewUrl: URL.createObjectURL(file),
       },
@@ -229,6 +229,12 @@ export class PassportPhotoMakerComponent implements OnInit, OnDestroy {
   async process(): Promise<void> {
     const item = this.files()[0];
     if (!item) return;
+    const problem = this.validate();
+    if (problem) {
+      this.status.set('error');
+      this.errorMessage.set(problem);
+      return;
+    }
     this.abortController = new AbortController();
     this.status.set('processing');
     this.errorMessage.set(null);
@@ -277,6 +283,18 @@ export class PassportPhotoMakerComponent implements OnInit, OnDestroy {
         this.errorMessage.set((err as Error).message || 'Processing failed.');
       }
     }
+  }
+
+  /** Checks the settings before uploading so mistakes are explained instead of failing on the server. */
+  private validate(): string | null {
+    if (!(this.width() > 0) || !(this.height() > 0)) return 'Enter a width and height greater than 0.';
+    if (!(this.dpi() >= 72 && this.dpi() <= 1200)) return 'DPI should be between 72 and 1200.';
+    const mn = this.minKb();
+    const mx = this.maxKb();
+    if (mn !== null && mx !== null && mn > mx) return 'Minimum KB cannot be larger than maximum KB.';
+    if (!/^#[0-9a-fA-F]{6}$/.test(this.backgroundColor())) return 'Background must be a colour like #ffffff.';
+    if (this.a4Sheet() && !(this.sheetCopies() >= 2 && this.sheetCopies() <= 20)) return 'Copies on the A4 sheet must be between 2 and 20.';
+    return null;
   }
 
   cancel(): void {

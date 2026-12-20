@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, input, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -13,7 +13,9 @@ interface RelatedTool {
   path: string;
 }
 
-interface SeoContentPage {
+export interface SeoContentPage {
+  formatsHeading?: string;
+  privacyHeading?: string;
   heading: string;
   intro: string;
   steps: string[];
@@ -51,6 +53,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Compress images to reduce file size', path: '/image-compressor' },
       { label: 'Resize an image in centimeters', path: '/resize-image-in-cm' },
       { label: 'Crop and edit an image', path: '/crop-image' },
+      { label: 'Add a watermark to images', path: '/image-watermark' },
     ],
   },
   '/resize-image-in-cm': {
@@ -79,6 +82,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Compress an image to 20 KB', path: '/compress-image-to-20kb' },
       { label: 'Compress an image to 50 KB', path: '/compress-image-to-50kb' },
       { label: 'Compress an image to 100 KB', path: '/compress-image-to-100kb' },
+      { label: 'Add a watermark to images', path: '/image-watermark' },
     ],
   },
   '/compress-image-to-20kb': {
@@ -135,6 +139,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Resize an image online', path: '/image-resizer' },
       { label: 'Compress an image', path: '/image-compressor' },
       { label: 'Convert PNG to JPG', path: '/png-to-jpg' },
+      { label: 'Add a watermark to images', path: '/image-watermark' },
     ],
   },
   '/convert-image': {
@@ -149,6 +154,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Convert PNG to JPG', path: '/png-to-jpg' },
       { label: 'Convert WebP to JPG', path: '/webp-to-jpg' },
       { label: 'Resize images online', path: '/image-resizer' },
+      { label: 'Add a watermark to images', path: '/image-watermark' },
     ],
   },
   '/png-to-jpg': {
@@ -191,6 +197,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Split and organize PDF pages', path: '/split-pdf' },
       { label: 'Convert JPG images to PDF', path: '/jpg-to-pdf' },
       { label: 'Convert PDF pages to JPG', path: '/pdf-to-jpg' },
+      { label: 'Add page numbers to a PDF', path: '/add-page-numbers-to-pdf' },
     ],
   },
   '/split-pdf': {
@@ -205,6 +212,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Merge PDF files', path: '/merge-pdf' },
       { label: 'Convert PDF pages to JPG', path: '/pdf-to-jpg' },
       { label: 'Convert JPG images to PDF', path: '/jpg-to-pdf' },
+      { label: 'Add page numbers to a PDF', path: '/add-page-numbers-to-pdf' },
     ],
   },
   '/jpg-to-pdf': {
@@ -219,6 +227,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Merge PDF documents', path: '/merge-pdf' },
       { label: 'Split and organize PDF pages', path: '/split-pdf' },
       { label: 'Convert PDF pages to JPG', path: '/pdf-to-jpg' },
+      { label: 'Add page numbers to a PDF', path: '/add-page-numbers-to-pdf' },
     ],
   },
   '/pdf-to-jpg': {
@@ -233,6 +242,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Convert JPG images to PDF', path: '/jpg-to-pdf' },
       { label: 'Split and organize PDF pages', path: '/split-pdf' },
       { label: 'Merge PDF documents', path: '/merge-pdf' },
+      { label: 'Add page numbers to a PDF', path: '/add-page-numbers-to-pdf' },
     ],
   },
   '/passport-photo-maker': {
@@ -247,6 +257,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Resize a signature image', path: '/signature-resizer' },
       { label: 'Resize image dimensions in centimeters', path: '/resize-image-in-cm' },
       { label: 'Compress an image', path: '/image-compressor' },
+      { label: 'Draw or type a signature (PNG)', path: '/signature-maker' },
     ],
   },
   '/signature-resizer': {
@@ -261,6 +272,7 @@ const PAGES: Record<string, SeoContentPage> = {
       { label: 'Make a passport-style photo', path: '/passport-photo-maker' },
       { label: 'Resize image dimensions in centimeters', path: '/resize-image-in-cm' },
       { label: 'Compress an image', path: '/image-compressor' },
+      { label: 'Draw or type a signature (PNG)', path: '/signature-maker' },
     ],
   },
   '/smart-assistant': {
@@ -280,11 +292,11 @@ const PAGES: Record<string, SeoContentPage> = {
 };
 
 @Component({
-  selector: 'app-seo-content',
+  selector: 'app-seo-guide',
   standalone: true,
   imports: [RouterLink],
   template: `
-    @if (page(); as content) {
+    @let content = page();
       <section class="mx-auto w-full max-w-5xl px-4 pb-10 pt-2 sm:px-6 lg:px-8" aria-labelledby="tool-guide-heading">
         <div class="border-t border-[var(--fs-border)] pt-7">
           <h2 id="tool-guide-heading" class="text-lg font-semibold text-[var(--fs-text)]">{{ content.heading }}</h2>
@@ -300,7 +312,7 @@ const PAGES: Record<string, SeoContentPage> = {
               </ol>
             </section>
             <section>
-              <h3 class="text-sm font-semibold text-[var(--fs-text)]">Supported formats</h3>
+              <h3 class="text-sm font-semibold text-[var(--fs-text)]">{{ content.formatsHeading ?? 'Supported formats' }}</h3>
               <p class="mt-2 text-sm leading-6 text-[var(--fs-text-muted)]">{{ content.formats }}</p>
             </section>
             <section>
@@ -308,7 +320,7 @@ const PAGES: Record<string, SeoContentPage> = {
               <p class="mt-2 text-sm leading-6 text-[var(--fs-text-muted)]">{{ content.useCases }}</p>
             </section>
             <section>
-              <h3 class="text-sm font-semibold text-[var(--fs-text)]">File processing and privacy</h3>
+              <h3 class="text-sm font-semibold text-[var(--fs-text)]">{{ content.privacyHeading ?? 'File processing and privacy' }}</h3>
               <p class="mt-2 text-sm leading-6 text-[var(--fs-text-muted)]">{{ content.privacy }}</p>
             </section>
           </div>
@@ -335,6 +347,19 @@ const PAGES: Record<string, SeoContentPage> = {
           </nav>
         </div>
       </section>
+  `,
+})
+export class SeoGuideComponent {
+  readonly page = input.required<SeoContentPage>();
+}
+
+@Component({
+  selector: 'app-seo-content',
+  standalone: true,
+  imports: [SeoGuideComponent],
+  template: `
+    @if (page(); as content) {
+      <app-seo-guide [page]="content" />
     }
   `,
 })

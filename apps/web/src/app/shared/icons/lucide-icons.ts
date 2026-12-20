@@ -624,3 +624,423 @@ export class LucideZoomIn extends LucideLocalBase {
 export class LucideZoomOut extends LucideLocalBase {
   readonly nodes: readonly SvgNode[] = [["circle",{"cx":"11","cy":"11","r":"8"}],["line",{"x1":"21","x2":"16.65","y1":"21","y2":"16.65"}],["line",{"x1":"8","x2":"14","y1":"11","y2":"11"}]];
 }
+
+@Component({
+  selector: "svg[lucideQrCode]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideQrCode extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["rect",{"width":"5","height":"5","x":"3","y":"3","rx":"1"}],["rect",{"width":"5","height":"5","x":"16","y":"3","rx":"1"}],["rect",{"width":"5","height":"5","x":"3","y":"16","rx":"1"}],["path",{"d":"M21 16h-3a2 2 0 0 0-2 2v3"}],["path",{"d":"M21 21v.01"}],["path",{"d":"M12 7v3a2 2 0 0 1-2 2H7"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M12 3h.01"}],["path",{"d":"M12 16v.01"}],["path",{"d":"M16 12h1"}],["path",{"d":"M21 12v.01"}],["path",{"d":"M12 21v-1"}]];
+}
+
+@Component({
+  selector: "svg[lucideCaseSensitive]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCaseSensitive extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"}],["path",{"d":"M22 9v7"}],["path",{"d":"M3.304 13h6.392"}],["circle",{"cx":"18.5","cy":"12.5","r":"3.5"}]];
+}
+
+@Component({
+  selector: "svg[lucideKeyRound]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideKeyRound extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]];
+}
+
+@Component({
+  selector: "svg[lucidePalette]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucidePalette extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"}],["circle",{"cx":"13.5","cy":"6.5","r":".5","fill":"currentColor"}],["circle",{"cx":"17.5","cy":"10.5","r":".5","fill":"currentColor"}],["circle",{"cx":"6.5","cy":"12.5","r":".5","fill":"currentColor"}],["circle",{"cx":"8.5","cy":"7.5","r":".5","fill":"currentColor"}]];
+}
+
+@Component({
+  selector: "svg[lucidePercent]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucidePercent extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["line",{"x1":"19","x2":"5","y1":"5","y2":"19"}],["circle",{"cx":"6.5","cy":"6.5","r":"2.5"}],["circle",{"cx":"17.5","cy":"17.5","r":"2.5"}]];
+}
+
+@Component({
+  selector: "svg[lucideCalendar]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCalendar extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M8 2v3"}],["path",{"d":"M16 2v3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}],["path",{"d":"M3 9h18"}]];
+}
+
+@Component({
+  selector: "svg[lucideCalendarRange]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCalendarRange extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}],["path",{"d":"M16 2v3"}],["path",{"d":"M3 9h18"}],["path",{"d":"M8 2v3"}],["path",{"d":"M17 13h-6"}],["path",{"d":"M13 17H7"}],["path",{"d":"M7 13h.01"}],["path",{"d":"M17 17h.01"}]];
+}
+
+@Component({
+  selector: "svg[lucideClock]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideClock extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 6v6l4 2"}]];
+}
+
+@Component({
+  selector: "svg[lucideArrowLeftRight]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideArrowLeftRight extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M8 3 4 7l4 4"}],["path",{"d":"M4 7h16"}],["path",{"d":"m16 21 4-4-4-4"}],["path",{"d":"M20 17H4"}]];
+}
+
+@Component({
+  selector: "svg[lucideCake]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCake extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"}],["path",{"d":"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"}],["path",{"d":"M2 21h20"}],["path",{"d":"M7 8v3"}],["path",{"d":"M12 8v3"}],["path",{"d":"M17 8v3"}],["path",{"d":"M7 4h.01"}],["path",{"d":"M12 4h.01"}],["path",{"d":"M17 4h.01"}]];
+}
+
+@Component({
+  selector: "svg[lucideType]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideType extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M12 4v16"}],["path",{"d":"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"}],["path",{"d":"M9 20h6"}]];
+}
+
+@Component({
+  selector: "svg[lucidePipette]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucidePipette extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"}],["path",{"d":"m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"}],["path",{"d":"m2 22 .414-.414"}]];
+}
+
+@Component({
+  selector: "svg[lucideCheck]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCheck extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M20 6 9 17l-5-5"}]];
+}
+
+@Component({
+  selector: "svg[lucideCalculator]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCalculator extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["rect",{"width":"16","height":"20","x":"4","y":"2","rx":"2"}],["line",{"x1":"8","x2":"16","y1":"6","y2":"6"}],["line",{"x1":"16","x2":"16","y1":"14","y2":"18"}],["path",{"d":"M16 10h.01"}],["path",{"d":"M12 10h.01"}],["path",{"d":"M8 10h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M8 18h.01"}]];
+}
+
+@Component({
+  selector: "svg[lucideFileText]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideFileText extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]];
+}
+
+@Component({
+  selector: "svg[lucideBriefcase]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideBriefcase extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"}],["rect",{"width":"20","height":"14","x":"2","y":"6","rx":"2"}]];
+}
+
+@Component({
+  selector: "svg[lucideGraduationCap]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideGraduationCap extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"}],["path",{"d":"M22 10v6"}],["path",{"d":"M6 12.5V16a6 3 0 0 0 12 0v-3.5"}]];
+}
+
+@Component({
+  selector: "svg[lucideLayoutGrid]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideLayoutGrid extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["rect",{"width":"7","height":"7","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"14","rx":"1"}],["rect",{"width":"7","height":"7","x":"3","y":"14","rx":"1"}]];
+}
+
+@Component({
+  selector: "svg[lucideStar]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideStar extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"}]];
+}
+
+@Component({
+  selector: "svg[lucideCodeXml]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCodeXml extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"m18 16 4-4-4-4"}],["path",{"d":"m6 8-4 4 4 4"}],["path",{"d":"m14.5 4-5 16"}]];
+}
+
+@Component({
+  selector: "svg[lucideCopy]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCopy extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]];
+}
+
+@Component({
+  selector: "svg[lucideKeyboard]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideKeyboard extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M10 8h.01"}],["path",{"d":"M12 12h.01"}],["path",{"d":"M14 8h.01"}],["path",{"d":"M16 12h.01"}],["path",{"d":"M18 8h.01"}],["path",{"d":"M6 8h.01"}],["path",{"d":"M7 16h10"}],["path",{"d":"M8 12h.01"}],["rect",{"width":"20","height":"16","x":"2","y":"4","rx":"2"}]];
+}
+
+@Component({
+  selector: "svg[lucideReceipt]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideReceipt extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M12 17V7"}],["path",{"d":"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"}],["path",{"d":"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"}]];
+}
+
+@Component({
+  selector: "svg[lucidePenLine]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucidePenLine extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M13 21h8"}],["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}]];
+}
+
+@Component({
+  selector: "svg[lucideHash]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideHash extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["line",{"x1":"4","x2":"20","y1":"9","y2":"9"}],["line",{"x1":"4","x2":"20","y1":"15","y2":"15"}],["line",{"x1":"10","x2":"8","y1":"3","y2":"21"}],["line",{"x1":"16","x2":"14","y1":"3","y2":"21"}]];
+}
+
+@Component({
+  selector: "svg[lucideStamp]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideStamp extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"}],["path",{"d":"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"}],["path",{"d":"M5 22h14"}]];
+}
+
+@Component({
+  selector: "svg[lucideBraces]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideBraces extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"}],["path",{"d":"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"}]];
+}
+
+@Component({
+  selector: "svg[lucideIndianRupee]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideIndianRupee extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"m14 20-8-8h4c5.333 0 5.333-8 0-8"}],["path",{"d":"M6 4h12"}],["path",{"d":"M6 8h12"}]];
+}
+
+@Component({
+  selector: "svg[lucideLandmark]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideLandmark extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M10 18v-7"}],["path",{"d":"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"}],["path",{"d":"M14 18v-7"}],["path",{"d":"M18 18v-7"}],["path",{"d":"M3 22h18"}],["path",{"d":"M6 18v-7"}]];
+}
+
+@Component({
+  selector: "svg[lucideWallet]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideWallet extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],["path",{"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}]];
+}
+
+@Component({
+  selector: "svg[lucideTag]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideTag extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor"}]];
+}
+
+@Component({
+  selector: "svg[lucideCoins]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideCoins extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M13.744 17.736a6 6 0 1 1-7.48-7.48"}],["path",{"d":"M15 6h1v4"}],["path",{"d":"m6.134 14.768.866-.5 2 3.464"}],["circle",{"cx":"16","cy":"8","r":"6"}]];
+}
+
+@Component({
+  selector: "svg[lucideFileSpreadsheet]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideFileSpreadsheet extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M8 13h2"}],["path",{"d":"M14 13h2"}],["path",{"d":"M8 17h2"}],["path",{"d":"M14 17h2"}]];
+}
+
+@Component({
+  selector: "svg[lucideTable]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideTable extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M12 3v18"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]];
+}
+
+@Component({
+  selector: "svg[lucideFileBraces]",
+  template: LUCIDE_ICON_TEMPLATE,
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: LUCIDE_HOST,
+})
+export class LucideFileBraces extends LucideLocalBase {
+  readonly nodes: readonly SvgNode[] = [["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"}],["path",{"d":"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"}]];
+}

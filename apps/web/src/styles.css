@@ -502,3 +502,16 @@ html.fs-theme-switching *::before,
 html.fs-theme-switching *::after {
   transition: none !important;
 }
+
+
+/* Print: only the element marked .fs-print-area is printed (resume and invoice "Save as PDF"). */
+@media print {
+  body * { visibility: hidden !important; }
+  .fs-print-area, .fs-print-area * { visibility: visible !important; }
+  .fs-print-area {
+    position: absolute !important; left: 0; top: 0; width: 100% !important; margin: 0 !important;
+    border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+    background: #fff !important; color: #111 !important;
+  }
+  @page { margin: 12mm; }
+}

@@ -279,7 +279,7 @@ export class SignatureDocumentToolComponent implements OnInit, OnDestroy {
     const file = newFiles.find((f) => f.type.startsWith('image/'));
     if (!file) return;
     this.reset();
-    this.files.set([{ id: file.name, file, previewUrl: URL.createObjectURL(file) }]);
+    this.files.set([{ id: file.name + ":" + file.size, file, previewUrl: URL.createObjectURL(file) }]);
   }
 
   async processSignature(): Promise<void> {

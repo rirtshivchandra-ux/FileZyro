@@ -1,6 +1,7 @@
 import type { ToolDefinition } from '@filesetu/shared-types';
+import { UTILITY_TOOLS } from './utility-tools-catalog.js';
 
-export const TOOL_CATALOG: ToolDefinition[] = [
+const FILE_TOOLS: ToolDefinition[] = [
   {
     id: 'image-resizer',
     slug: 'image-resizer',
@@ -189,7 +190,7 @@ export const TOOL_CATALOG: ToolDefinition[] = [
     seoTitle: 'Split & Organize PDF Pages Visually | FileZyro',
     seoDescription:
       'Split PDF by page ranges, drag-and-drop reorder thumbnails, rotate, delete, duplicate, and add page numbers.',
-    keywords: ['split pdf', 'organize pdf', 'delete pdf pages', 'rearrange pdf'],
+    keywords: ['split pdf', 'organize pdf', 'delete pdf pages', 'rearrange pdf', 'pdf page organizer', 'reorder pdf pages', 'delete pdf pages'],
     acceptedMimeTypes: ['application/pdf'],
     supportsBatch: false,
   },
@@ -205,7 +206,7 @@ export const TOOL_CATALOG: ToolDefinition[] = [
     popular: true,
     seoTitle: 'JPG & PNG to PDF Converter | FileZyro',
     seoDescription: 'Convert JPG, PNG, and multi-image batches into crisp A4, A3, Letter, or Legal PDFs.',
-    keywords: ['jpg to pdf', 'png to pdf', 'images to pdf'],
+    keywords: ['jpg to pdf', 'png to pdf', 'images to pdf', 'multiple images to pdf', 'combine images into one pdf', 'png to pdf'],
     acceptedMimeTypes: ['image/jpeg', 'image/png'],
     supportsBatch: true,
   },
@@ -275,3 +276,5 @@ export const TOOL_CATALOG: ToolDefinition[] = [
     supportsBatch: false,
   },
 ];
+
+export const TOOL_CATALOG: ToolDefinition[] = [...FILE_TOOLS, ...UTILITY_TOOLS];

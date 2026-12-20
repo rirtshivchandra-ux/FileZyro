@@ -19,13 +19,19 @@ console.log(`Wrote browser runtime config (${measurementId ? 'GA4 configured' : 
 // Deployment marker: curl https://filezyro.com/version.json to confirm which build is live.
 let commit = 'unknown';
 try {
-  commit = execSync('git rev-parse --short HEAD', { cwd: rootDir }).toString().trim();
+  commit = execSync('git rev-parse --short HEAD', { cwd: rootDir, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+} catch {}
+// Number of sitemap URLs in this build: a quick way to tell an old build from a new one when git is unavailable.
+let pages = 0;
+try {
+  pages = (readFileSync(path.join(path.dirname(outputPath), 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length;
 } catch {}
 const pkg = JSON.parse(readFileSync(path.join(rootDir, 'apps', 'web', 'package.json'), 'utf8'));
 const version = {
   app: 'filezyro-web',
   version: pkg.version,
   commit,
+  pages,
   builtAt: new Date().toISOString(),
   renderMode: 'static-prerender',
 };
