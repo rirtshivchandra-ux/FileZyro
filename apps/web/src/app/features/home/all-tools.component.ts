@@ -75,11 +75,22 @@ export class AllToolsComponent implements OnInit {
 
   readonly tabs: Array<{ key: 'all' | ToolCategory; label: string }> = [
     { key: 'all', label: 'All Tools' },
-    { key: 'image', label: 'Image' },
-    { key: 'pdf', label: 'PDF' },
-    { key: 'convert', label: 'Converters' },
-    { key: 'government', label: 'Government' },
-    { key: 'assistant', label: 'Assistant' },
+    ...(
+      [
+        ['image', 'Image'],
+        ['pdf', 'PDF'],
+        ['convert', 'Converters'],
+        ['document', 'Documents'],
+        ['calculator', 'Calculators'],
+        ['student', 'Student'],
+        ['business', 'Business'],
+        ['developer', 'Developer'],
+        ['government', 'Government'],
+        ['assistant', 'Assistant'],
+      ] as Array<[ToolCategory, string]>
+    )
+      .filter(([key]) => TOOL_CATALOG.some((t) => t.category === key))
+      .map(([key, label]) => ({ key, label })),
   ];
 
   readonly filtered = computed<ToolDefinition[]>(() => {
@@ -99,7 +110,7 @@ export class AllToolsComponent implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta({
       title: 'All File Processing Tools | FileZyro',
-      description: 'Browse all FileZyro image, PDF, file conversion, and Indian government document tools.',
+      description: 'Browse all FileZyro image, PDF, calculator, student, developer and Indian government document tools.',
       path: '/all-tools',
     });
   }

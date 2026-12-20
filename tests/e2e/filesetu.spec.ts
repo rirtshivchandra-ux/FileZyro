@@ -26,7 +26,7 @@ async function createSamplePdfBuffer(pages = 2): Promise<Buffer> {
 test.describe('FileZyro End-to-End Platform Tests', () => {
   test('Homepage renders workspace, frequent tools, FAQ, and toggles dark/light theme', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Every File. Every Format.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Free Online Image & PDF Tools');
     await expect(page.getByText('Frequently Used')).toBeVisible();
     await expect(page.getByText('Frequently Asked Questions')).toBeVisible();
 

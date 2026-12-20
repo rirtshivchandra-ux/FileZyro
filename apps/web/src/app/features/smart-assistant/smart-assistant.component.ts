@@ -195,7 +195,7 @@ export class SmartAssistantComponent implements OnInit, OnDestroy {
     if (!file) return;
     this.revokeAll();
     this.results.set([]);
-    this.files.set([{ id: file.name, file, previewUrl: URL.createObjectURL(file) }]);
+    this.files.set([{ id: file.name + ":" + file.size, file, previewUrl: URL.createObjectURL(file) }]);
   }
 
   async execute(): Promise<void> {

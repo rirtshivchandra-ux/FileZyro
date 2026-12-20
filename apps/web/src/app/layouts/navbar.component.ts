@@ -97,9 +97,9 @@ import { FsTooltipDirective } from '../shared/ui/tooltip.directive';
               Home
             </a>
 
-            @for (cat of navCategories; track cat.key) {
+            @for (cat of navCategories; track cat.key; let i = $index) {
               <div
-                class="relative"
+                class="relative" [class]="navItemClass(i)"
                 (mouseenter)="openMegaMenu(cat.key)"
                 (mouseleave)="closeMegaMenu()"
               >
@@ -144,8 +144,8 @@ import { FsTooltipDirective } from '../shared/ui/tooltip.directive';
             aria-label="Search tools"
           >
             <svg lucideSearch [size]="15" aria-hidden="true"></svg>
-            <span class="hidden sm:inline">Search tools...</span>
-            <kbd class="fs-kbd hidden md:inline-flex !text-[var(--fs-text-muted)]">Ctrl K</kbd>
+            <span class="hidden xl:inline">Search tools...</span>
+            <kbd class="fs-kbd hidden !text-[var(--fs-text-muted)]">Ctrl K</kbd>
           </button>
 
           <button
@@ -394,6 +394,12 @@ import { FsTooltipDirective } from '../shared/ui/tooltip.directive';
   `,
 })
 export class NavbarComponent {
+  /** Keeps the desktop bar from overflowing: fewer category menus on narrower screens (all remain in All Tools and the mobile menu). */
+  navItemClass(i: number): string {
+    if (i < 4) return "";
+    return i < 6 ? "hidden xl:block" : "hidden 2xl:block";
+  }
+
   readonly themeService = inject(ThemeService);
   private readonly router = inject(Router);
   private readonly searchInputRef = viewChild<ElementRef<HTMLInputElement>>('searchInputRef');
@@ -405,12 +411,18 @@ export class NavbarComponent {
   private closeTimer?: ReturnType<typeof setTimeout>;
   private openedViaHover = false;
 
-  readonly navCategories: Array<{ key: ToolCategory; label: string }> = [
-    { key: 'image', label: 'Image' },
-    { key: 'pdf', label: 'PDF' },
-    { key: 'convert', label: 'Convert' },
-    { key: 'government', label: 'Government' },
-  ];
+  readonly navCategories: Array<{ key: ToolCategory; label: string }> = (
+    [
+      { key: 'image', label: 'Image' },
+      { key: 'pdf', label: 'PDF' },
+      { key: 'convert', label: 'Convert' },
+      { key: 'calculator', label: 'Calculators' },
+      { key: 'student', label: 'Student' },
+      { key: 'business', label: 'Business' },
+      { key: 'developer', label: 'Developer' },
+      { key: 'government', label: 'Government' },
+    ] as Array<{ key: ToolCategory; label: string }>
+  ).filter((c) => TOOL_CATALOG.some((t) => t.category === c.key));
 
   readonly megaMenuTools = computed<ToolDefinition[]>(() => {
     const key = this.activeMegaMenu();

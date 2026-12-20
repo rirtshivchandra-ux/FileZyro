@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test dist/processing-core.test.js"
+    "test": "node --test dist/processing-core.test.js dist/utility-tools.test.js dist/business-tools.test.js dist/data-convert.test.js"
   },
   "dependencies": {
     "@filesetu/shared-types": "workspace:*"

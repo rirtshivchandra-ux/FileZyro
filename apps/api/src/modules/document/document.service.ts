@@ -148,17 +148,24 @@ export class DocumentService {
 
     if (dto.a4Sheet) {
       // Printable A4 sheet (2480 x 3508 px @ 300 DPI)
-      const sheetW = 2480;
-      const sheetH = 3508;
+      const sheetW = Math.round(8.27 * dpi);
+      const sheetH = Math.round(11.69 * dpi);
+      const margin = Math.round(dpi * 0.2);
+      if (targetW > sheetW - margin * 2 || targetH > sheetH - margin * 2) {
+        throw new BadRequestException({
+          message: 'This photo size is too large to place on an A4 sheet. Use a smaller size or turn off the A4 sheet option.',
+          errorCode: 'SHEET_PHOTO_TOO_LARGE',
+        });
+      }
       const singleBuf = await buildSinglePhoto(95).toBuffer();
-      const gap = 48;
-      const cols = Math.max(1, Math.floor((sheetW - 120) / (targetW + gap)));
-      const rows = Math.max(1, Math.floor((sheetH - 120) / (targetH + gap)));
+      const gap = Math.round(dpi * 0.16);
+      const cols = Math.max(1, Math.floor((sheetW - margin * 2) / (targetW + gap)));
+      const rows = Math.max(1, Math.floor((sheetH - margin * 2) / (targetH + gap)));
       const copies = Math.min(dto.sheetCopies ?? 8, cols * rows);
 
       const composites: OverlayOptions[] = [];
-      const startX = Math.max(40, Math.floor((sheetW - (cols * targetW + (cols - 1) * gap)) / 2));
-      const startY = 120;
+      const startX = Math.max(margin / 2, Math.floor((sheetW - (cols * targetW + (cols - 1) * gap)) / 2));
+      const startY = margin;
 
       for (let i = 0; i < copies; i++) {
         const col = i % cols;
@@ -179,7 +186,7 @@ export class DocumentService {
         },
       })
         .composite(composites)
-        .withMetadata({ density: 300 })
+        .withMetadata({ density: dpi })
         .jpeg({ quality: 92, mozjpeg: true })
         .toBuffer();
 

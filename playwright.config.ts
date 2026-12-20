@@ -24,7 +24,7 @@ export default defineConfig({
       timeout: 30_000,
     },
     {
-      command: 'node apps/web/dist/web/server/server.mjs',
+      command: 'node scripts/serve-static.mjs',
       url: 'http://localhost:4200',
       env: { PORT: '4200', API_INTERNAL_URL: 'http://127.0.0.1:3001' },
       reuseExistingServer: !process.env['CI'],

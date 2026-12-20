@@ -7,6 +7,7 @@ import type {
   ProcessingProgress,
 } from '@filesetu/shared-types';
 import { AnalyticsService } from '../../core/services/analytics.service';
+import { ToastService } from '../../core/services/toast.service';
 import {
   LucideArchive,
   LucideArrowLeft,
@@ -442,6 +443,7 @@ export interface ProcessedResultItem {
 })
 export class ToolWorkspaceComponent {
   private readonly analytics = inject(AnalyticsService);
+  private readonly toast = inject(ToastService);
   readonly title = input.required<string>();
   readonly subtitle = input.required<string>();
   readonly accept = input<string>('image/*');
@@ -521,16 +523,38 @@ export class ToolWorkspaceComponent {
     this.dragOver.set(false);
     const list = event.dataTransfer?.files;
     if (list && list.length > 0) {
-      this.filesAdded.emit(Array.from(list));
+      this.emitValid(Array.from(list));
     }
   }
 
   onFileInput(event: Event): void {
     const inputEl = event.target as HTMLInputElement;
     if (inputEl.files && inputEl.files.length > 0) {
-      this.filesAdded.emit(Array.from(inputEl.files));
+      this.emitValid(Array.from(inputEl.files));
       inputEl.value = '';
     }
+  }
+
+  /** Rejects files the tool cannot use (wrong type, empty) with a clear message, instead of ignoring them silently. */
+  private emitValid(files: File[]): void {
+    const rules = this.accept().split(',').map((r) => r.trim().toLowerCase()).filter(Boolean);
+    const ok = (f: File): boolean => {
+      if (rules.length === 0) return true;
+      const name = f.name.toLowerCase();
+      const type = f.type.toLowerCase();
+      return rules.some((r) => (r.startsWith('.') ? name.endsWith(r) : r.endsWith('/*') ? type.startsWith(r.slice(0, -1)) : type === r));
+    };
+    const accepted: File[] = [];
+    const problems: string[] = [];
+    for (const f of files) {
+      if (!ok(f)) problems.push(f.name + ': this file type is not supported here');
+      else if (f.size === 0) problems.push(f.name + ': the file is empty');
+      else accepted.push(f);
+    }
+    if (problems.length) {
+      this.toast.show('warning', 'Some files were skipped', problems.slice(0, 3).join('; ') + '. ' + this.acceptHint());
+    }
+    if (accepted.length) this.filesAdded.emit(accepted);
   }
 
   formatSize(bytes: number): string {

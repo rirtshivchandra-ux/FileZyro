@@ -11,21 +11,46 @@ import { Router, RouterLink } from '@angular/router';
 import { TOOL_CATALOG } from '@filesetu/processing-core';
 import type { ToolCategory, ToolDefinition } from '@filesetu/shared-types';
 import {
+  LucideArrowLeftRight,
   LucideArrowRight,
+  LucideCake,
+  LucideCaseSensitive,
+  LucideClock,
+  LucideCalendarRange,
   LucideCrop,
   LucideFileImage,
   LucideFilePlus2,
   LucideFiles,
   LucideGauge,
   LucideImage,
+  LucideKeyRound,
+  LucideKeyboard,
+  LucideFileText,
+  LucideReceipt,
+  LucidePenLine,
+  LucideHash,
+  LucideStamp,
+  LucideBraces,
+  LucideFileBraces,
+  LucideFileSpreadsheet,
+  LucideTable,
+  LucideIndianRupee,
+  LucideLandmark,
+  LucideWallet,
+  LucideTag,
+  LucideCoins,
   LucideMaximize2,
   LucideMinimize2,
+  LucidePalette,
   LucidePenTool,
+  LucidePercent,
+  LucideQrCode,
   LucideRepeat,
   LucideRuler,
   LucideScissors,
   LucideSearch,
   LucideSparkles,
+  LucideType,
   LucideUpload,
   LucideUserCheck,
 } from '../../shared/icons/lucide-icons';
@@ -36,6 +61,19 @@ interface FaqItem {
   q: string;
   a: string;
 }
+
+const CATEGORY_META: Array<{ key: ToolCategory; tab: string; title: string; description: string }> = [
+  { key: 'image', tab: 'Image', title: 'Image Tools', description: 'Resize by px/cm/mm/in, smart KB compression, crop, rotate, adjust, and watermark.' },
+  { key: 'pdf', tab: 'PDF', title: 'PDF Tools', description: 'Merge, split, reorder thumbnails visually, rotate, delete, number, and optimize.' },
+  { key: 'convert', tab: 'Converters', title: 'File Conversion', description: 'Convert JPEG, PNG, WebP, AVIF, TIFF, Images-to-PDF, and PDF-to-Images.' },
+  { key: 'document', tab: 'Documents', title: 'Document Tools', description: 'Create, convert and organise documents.' },
+  { key: 'calculator', tab: 'Calculators', title: 'Calculator Tools', description: 'Age, percentage, date, time and unit calculations with instant results.' },
+  { key: 'student', tab: 'Student', title: 'Student Tools', description: 'Count words, change text case and tidy up your writing.' },
+  { key: 'business', tab: 'Business', title: 'Business Tools', description: 'Tax, loan, salary and pricing calculators.' },
+  { key: 'developer', tab: 'Developer', title: 'Developer & Utility Tools', description: 'QR codes, secure passwords and colour conversion.' },
+  { key: 'government', tab: 'Government', title: 'Government Documents', description: 'Indian exam & identity presets with source citations, white canvas, and A4 sheets.' },
+  { key: 'assistant', tab: 'Assistant', title: 'Smart Assistant', description: 'Describe the result you want in plain English.' },
+];
 
 @Component({
   selector: 'app-home',
@@ -61,6 +99,31 @@ interface FaqItem {
     LucideImage,
     LucideUserCheck,
     LucidePenTool,
+    LucideArrowLeftRight,
+    LucideCake,
+    LucideCaseSensitive,
+    LucideClock,
+    LucideCalendarRange,
+    LucideKeyRound,
+    LucideKeyboard,
+    LucideFileText,
+    LucideReceipt,
+    LucidePenLine,
+    LucideHash,
+    LucideStamp,
+    LucideBraces,
+    LucideFileBraces,
+    LucideFileSpreadsheet,
+    LucideTable,
+    LucideIndianRupee,
+    LucideLandmark,
+    LucideWallet,
+    LucideTag,
+    LucideCoins,
+    LucidePalette,
+    LucidePercent,
+    LucideQrCode,
+    LucideType,
   ],
   template: `
     <!-- Modern Practical Workspace Header -->
@@ -218,6 +281,36 @@ interface FaqItem {
         </div>
       }
 
+      <!-- Recently Added -->
+      @if (activeCategory() === 'all' && !searchQuery().trim() && recentTools.length) {
+        <div>
+          <div class="mb-3.5 flex items-center justify-between">
+            <h2 class="text-[13px] font-semibold uppercase tracking-wider text-[var(--fs-text-subtle)]">
+              Recently Added
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            @for (tool of recentTools; track tool.id) {
+              <a [routerLink]="tool.route" class="group fs-panel fs-card-lift flex items-start gap-3 p-4">
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] transition-transform duration-200 group-hover:scale-105"
+                  [class]="categoryIconClass(tool.category)"
+                >
+                  <ng-container *ngTemplateOutlet="toolIconTpl; context: { icon: tool.icon }" />
+                </span>
+                <span class="min-w-0">
+                  <span class="flex items-center gap-2">
+                    <span class="text-[14px] font-semibold text-[var(--fs-text)] transition-colors group-hover:text-[var(--fs-primary)]">{{ tool.name }}</span>
+                    <span class="fs-tag">New</span>
+                  </span>
+                  <span class="mt-1 block text-[12px] leading-relaxed text-[var(--fs-text-muted)]">{{ tool.shortDescription }}</span>
+                </span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+
       <!-- Categorized Directory Lists -->
       @if (searchQuery().trim() || activeCategory() !== 'all') {
         <div class="fs-panel overflow-hidden divide-y divide-[var(--fs-border)] animate-fs-pop">
@@ -362,6 +455,31 @@ interface FaqItem {
         @case ('image') { <svg lucideImage [size]="16"></svg> }
         @case ('user-check') { <svg lucideUserCheck [size]="16"></svg> }
         @case ('pen-tool') { <svg lucidePenTool [size]="16"></svg> }
+        @case ('qr-code') { <svg lucideQrCode [size]="16"></svg> }
+        @case ('type') { <svg lucideType [size]="16"></svg> }
+        @case ('cake') { <svg lucideCake [size]="16"></svg> }
+        @case ('percent') { <svg lucidePercent [size]="16"></svg> }
+        @case ('arrow-left-right') { <svg lucideArrowLeftRight [size]="16"></svg> }
+        @case ('calendar-range') { <svg lucideCalendarRange [size]="16"></svg> }
+        @case ('clock') { <svg lucideClock [size]="16"></svg> }
+        @case ('case-sensitive') { <svg lucideCaseSensitive [size]="16"></svg> }
+        @case ('key-round') { <svg lucideKeyRound [size]="16"></svg> }
+        @case ('palette') { <svg lucidePalette [size]="16"></svg> }
+        @case ('keyboard') { <svg lucideKeyboard [size]="16"></svg> }
+        @case ('file-text') { <svg lucideFileText [size]="16"></svg> }
+        @case ('receipt') { <svg lucideReceipt [size]="16"></svg> }
+        @case ('pen-line') { <svg lucidePenLine [size]="16"></svg> }
+        @case ('hash') { <svg lucideHash [size]="16"></svg> }
+        @case ('stamp') { <svg lucideStamp [size]="16"></svg> }
+        @case ('braces') { <svg lucideBraces [size]="16"></svg> }
+        @case ('file-braces') { <svg lucideFileBraces [size]="16"></svg> }
+        @case ('file-spreadsheet') { <svg lucideFileSpreadsheet [size]="16"></svg> }
+        @case ('table') { <svg lucideTable [size]="16"></svg> }
+        @case ('indian-rupee') { <svg lucideIndianRupee [size]="16"></svg> }
+        @case ('landmark') { <svg lucideLandmark [size]="16"></svg> }
+        @case ('wallet') { <svg lucideWallet [size]="16"></svg> }
+        @case ('tag') { <svg lucideTag [size]="16"></svg> }
+        @case ('coins') { <svg lucideCoins [size]="16"></svg> }
         @default { <svg lucideSparkles [size]="16"></svg> }
       }
     </ng-template>
@@ -379,42 +497,27 @@ export class HomeComponent implements OnInit {
   readonly openFaq = signal<number | null>(0);
 
   readonly popularTools: ToolDefinition[] = TOOL_CATALOG.filter((t) => t.popular).slice(0, 8);
+  readonly recentTools: ToolDefinition[] = TOOL_CATALOG.filter((t) => t.addedOn)
+    .sort((a, b) => (b.addedOn ?? '').localeCompare(a.addedOn ?? ''))
+    .slice(0, 6);
 
   readonly categoryTabs: Array<{ key: 'all' | ToolCategory; label: string }> = [
     { key: 'all', label: 'All Tools' },
-    { key: 'image', label: 'Image' },
-    { key: 'pdf', label: 'PDF' },
-    { key: 'convert', label: 'Converters' },
-    { key: 'government', label: 'Government' },
-    { key: 'assistant', label: 'Assistant' },
+    ...CATEGORY_META.filter((c) => TOOL_CATALOG.some((t) => t.category === c.key)).map((c) => ({
+      key: c.key,
+      label: c.tab,
+    })),
   ];
 
   readonly categorySections: Array<{
     category: ToolCategory;
     title: string;
     description: string;
-  }> = [
-    {
-      category: 'image',
-      title: 'Image Tools',
-      description: 'Resize by px/cm/mm/in, smart KB compression, crop, rotate, adjust, and watermark.',
-    },
-    {
-      category: 'pdf',
-      title: 'PDF Tools',
-      description: 'Merge, split, reorder thumbnails visually, rotate, delete, number, and optimize.',
-    },
-    {
-      category: 'convert',
-      title: 'File Conversion',
-      description: 'Convert JPEG, PNG, WebP, AVIF, TIFF, Images-to-PDF, and PDF-to-Images.',
-    },
-    {
-      category: 'government',
-      title: 'Government Documents',
-      description: 'Indian exam & identity presets with source citations, white canvas, and A4 sheets.',
-    },
-  ];
+  }> = CATEGORY_META.filter((c) => TOOL_CATALOG.some((t) => t.category === c.key)).map((c) => ({
+    category: c.key,
+    title: c.title,
+    description: c.description,
+  }));
 
   readonly visibleTools = computed<ToolDefinition[]>(() => {
     const cat = this.activeCategory();
@@ -475,6 +578,16 @@ export class HomeComponent implements OnInit {
         return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300';
       case 'assistant':
         return 'bg-amber-500/10 text-amber-600 dark:text-amber-300';
+      case 'document':
+        return 'bg-sky-500/10 text-sky-600 dark:text-sky-300';
+      case 'calculator':
+        return 'bg-rose-500/10 text-rose-600 dark:text-rose-300';
+      case 'student':
+        return 'bg-teal-500/10 text-teal-600 dark:text-teal-300';
+      case 'business':
+        return 'bg-orange-500/10 text-orange-600 dark:text-orange-300';
+      case 'developer':
+        return 'bg-slate-500/10 text-slate-600 dark:text-slate-300';
     }
   }
 
